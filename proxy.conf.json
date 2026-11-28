@@ -1,7 +1,7 @@
 {
 
   "/api": {
-    "target": "https://sis414-examfinal.onrender.com",
+    "target": "https://final-sis414-porfi.onrender.com",
     "secure": true,
     "changeOrigin": true
   }

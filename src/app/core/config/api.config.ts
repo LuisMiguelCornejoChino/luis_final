@@ -4,10 +4,11 @@
 //   providedIn: 'root',
 //   factory: () => '/api',
 // });
+
 import { InjectionToken, isDevMode } from '@angular/core';
 
 /** URL de tu backend en Render (sin "/" al final y sin "/api"). */
-const RENDER_URL = 'https://sis414-examfinal.onrender.com';
+const RENDER_URL = 'https://final-sis414-porfi.onrender.com';
 
 export const API_BASE_URL = new InjectionToken<string>('API_BASE_URL', {
   providedIn: 'root',

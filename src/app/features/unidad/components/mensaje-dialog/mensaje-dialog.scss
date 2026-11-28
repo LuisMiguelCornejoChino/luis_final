@@ -1,0 +1,103 @@
+.msg-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  background: rgb(0 0 0 / 15%);
+  font-family: 'Segoe UI', Tahoma, Verdana, Arial, sans-serif;
+  font-size: 12px;
+}
+
+.msg {
+  width: min(412px, calc(100vw - 16px));
+  border: 1px solid #7a7a7a;
+  background: #fff;
+  box-shadow: 0 6px 24px rgb(0 0 0 / 35%);
+  color: #000;
+}
+
+.msg-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 31px;
+  padding-left: 6px;
+  font-size: 13px;
+}
+
+.msg-x {
+  width: 46px;
+  height: 31px;
+  border: 0;
+  background: transparent;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.msg-x:hover {
+  background: #c42b1c;
+  color: #fff;
+}
+
+.msg-body {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 24px 22px 28px;
+}
+
+.msg-body p {
+  margin: 0;
+  font-size: 12px;
+}
+
+.icono {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #1a73c8;
+  color: #fff;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.icono[data-tipo='advertencia'] {
+  background: #e9a400;
+}
+
+.icono[data-tipo='error'] {
+  background: #c42b1c;
+}
+
+.msg-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 16px 14px;
+  background: #f0f0f0;
+}
+
+.msg-btn {
+  min-width: 90px;
+  height: 25px;
+  padding: 0 10px;
+  border: 1px solid #adadad;
+  border-radius: 3px;
+  background: #e1e1e1;
+  font: inherit;
+  cursor: pointer;
+}
+
+.msg-btn:hover {
+  border-color: #0078d4;
+  background: #e5f1fb;
+}
+
+.msg-btn.principal {
+  border: 2px solid #0078d4;
+}

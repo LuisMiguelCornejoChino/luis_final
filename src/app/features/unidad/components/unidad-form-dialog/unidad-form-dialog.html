@@ -1,4 +1,4 @@
-<div class="win-backdrop">
+<!-- <div class="win-backdrop">
   <form
     class="win form"
     role="dialog"
@@ -44,6 +44,57 @@
     <div class="actions">
       <button type="submit" class="win-btn" [disabled]="saving()">Aceptar</button>
       <button type="button" class="win-btn" (click)="closed.emit()">Cancelar</button>
+    </div>
+  </form>
+</div> -->
+
+<div class="win-backdrop">
+  <form
+    class="win form"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="form-title"
+    [formGroup]="form"
+    (ngSubmit)="grabar()"
+    (keydown.escape)="$event.stopPropagation(); closed.emit()"
+  >
+    <div class="win-title" id="form-title">Unidad Administrativa</div>
+    <div class="win-banner">UNIDAD ADMINISTRATIVA</div>
+
+    <div class="body">
+      <div class="group">
+        <!-- @if (mostrarEntidad) {
+          <label class="row">
+            <span>Entidad:</span>
+            <input #entidad class="corto" type="text" formControlName="entidad" maxlength="4" autocomplete="off" />
+          </label>
+        } -->
+
+        <label class="row">
+          <span>Unidad Administrativa:</span>
+          <input #codigo class="corto" type="text" formControlName="unidad" maxlength="5" autocomplete="off" />
+        </label>
+
+        <label class="row">
+          <span>Ciudad:</span>
+          <input type="text" formControlName="ciudad" maxlength="20" list="ciudades" autocomplete="off" />
+          <datalist id="ciudades">
+            @for (c of ciudades; track c) {
+              <option [value]="c"></option>
+            }
+          </datalist>
+        </label>
+
+        <label class="row">
+          <span>Descripción:</span>
+          <textarea #descripcion formControlName="descripcion" maxlength="120" rows="4"></textarea>
+        </label>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="win-btn" [disabled]="saving()"><u>G</u>rabar</button>
+        <button type="button" class="win-btn" (click)="closed.emit()"><u>S</u>alir</button>
+      </div>
     </div>
   </form>
 </div>

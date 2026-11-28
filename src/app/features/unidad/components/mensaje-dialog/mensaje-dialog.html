@@ -1,0 +1,32 @@
+@if (mensajes.actual(); as m) {
+  <div class="msg-backdrop">
+    <div
+      class="msg"
+      role="alertdialog"
+      aria-modal="true"
+      aria-labelledby="msg-texto"
+      (keydown.escape)="$event.stopPropagation(); mensajes.responder(false)"
+    >
+      <div class="msg-title">
+        <span>VSIAF</span>
+        <button type="button" class="msg-x" aria-label="Cerrar" (click)="mensajes.responder(false)">
+          ✕
+        </button>
+      </div>
+
+      <div class="msg-body">
+        <span class="icono" [attr.data-tipo]="m.tipo" aria-hidden="true">{{ simbolo(m.tipo) }}</span>
+        <p id="msg-texto">{{ m.texto }}</p>
+      </div>
+
+      <div class="msg-footer">
+        <button #aceptar type="button" class="msg-btn principal" (click)="mensajes.responder(true)">
+          Aceptar
+        </button>
+        @if (m.tipo === 'pregunta') {
+          <button type="button" class="msg-btn" (click)="mensajes.responder(false)">Cancelar</button>
+        }
+      </div>
+    </div>
+  </div>
+}

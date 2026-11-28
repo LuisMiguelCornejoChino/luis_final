@@ -1,0 +1,1 @@
+var t=[{path:``,loadComponent:()=>import(`./chunk-BKXm-RZY.js`).then(o=>o.LoginPage)}];export{t as AUTH_ROUTES};

@@ -1,0 +1,1 @@
+import{j as Om}from"./main-EP3KSCOX.js";var o=class e{static ɵfac=function(a){return new(a||e)};static ɵcmp=Om({type:e,selectors:[[`app-home-page`]],decls:0,vars:0,template:function(a,m){},encapsulation:2})};export{o as HomePage};

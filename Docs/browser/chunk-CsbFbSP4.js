@@ -1,0 +1,1 @@
+var t=[{path:``,loadComponent:()=>import(`./chunk-CFT0482F.js`).then(o=>o.HomePage)}];export{t as HOME_ROUTES};

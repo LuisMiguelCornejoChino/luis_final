@@ -1,0 +1,1 @@
+var t=[{path:``,loadComponent:()=>import(`./chunk-ByCU1UFy.js`).then(o=>o.UnidadPage)}];export{t as UNIDAD_ROUTES};

@@ -1,8 +1,8 @@
-name: Deploy to GitHub Pages
+name: Deploy Angular to GitHub Pages
 
 on:
   push:
-    branches: [main, master]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -18,24 +18,26 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
 
-      - run: npm ci
+      - name: Instalar dependencias
+        run: npm ci
 
-      - name: Build
-        run: npx ng build --configuration demo --base-href "/${{ github.event.repository.name }}/"
+      - name: Compilar Angular en producción
+        run: npx ng build --configuration production --base-href "/${{ github.event.repository.name }}/"
 
-      # GitHub Pages responde 404 en rutas internas (ej. /home al recargar).
-      # Con 404.html igual a index.html, Angular resuelve la ruta.
-      - name: SPA fallback
+      - name: Crear fallback para rutas Angular
         run: cp dist/vSIAF_FE/browser/index.html dist/vSIAF_FE/browser/404.html
 
-      - uses: actions/upload-pages-artifact@v3
+      - name: Subir archivos de GitHub Pages
+        uses: actions/upload-pages-artifact@v3
         with:
           path: dist/vSIAF_FE/browser
 
@@ -46,5 +48,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - id: deployment
+      - name: Publicar aplicación
+        id: deployment
         uses: actions/deploy-pages@v4

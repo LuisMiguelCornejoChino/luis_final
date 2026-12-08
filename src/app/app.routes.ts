@@ -8,7 +8,7 @@ export const routes: Routes = [
     path: 'login',
     loadChildren: () => import('./features/auth/auth.routes').then((m) => m.AUTH_ROUTES),
   },
-  {
+{
     path: '',
     component: Layout,
     canActivate: [authGuard],
@@ -17,16 +17,12 @@ export const routes: Routes = [
         path: 'home',
         loadChildren: () => import('./features/home/home.routes').then((m) => m.HOME_ROUTES),
       },
-        {
-  path: 'unidad',
-  loadChildren: () => import('./features/unidad/unidad.routes').then((m) => m.UNIDAD_ROUTES),
-},
-
+      {
+        path: 'unidad',
+        loadChildren: () => import('./features/unidad/unidad.routes').then((m) => m.UNIDAD_ROUTES),
+      },
     ],
   },
 
   { path: '**', redirectTo: 'login' },
-
-
-
 ];

@@ -73,3 +73,11 @@
 @if (aboutOpen()) {
   <app-about-dialog (closed)="aboutOpen.set(false)" />
 }
+
+@if (aboutOpen()) {
+  <app-about-dialog (closed)="aboutOpen.set(false)" />
+}
+
+@if (activosFijosOpen()) {
+  <app-activos-fijos (closed)="closeActivosFijos()" />
+}

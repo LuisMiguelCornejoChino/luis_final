@@ -2,18 +2,19 @@ import { Component, inject, signal } from '@angular/core';
 import { Router, RouterOutlet } from '@angular/router';
 import { AuthService } from '@core/auth/auth.service';
 import { AboutDialog } from './about-dialog/about-dialog';
+import { ActivosFijos } from '../features/activos-fijos/activos-fijos';
 
 interface MenuItem {
   label: string;
   /** Índice de la letra subrayada (atajo). */
   mnemonic: number;
-  action?: 'logout';
+  action?: 'logout' | 'activos-fijos';
   route?: string;
 }
 
 @Component({
   selector: 'app-layout',
-  imports: [RouterOutlet, AboutDialog],
+  imports: [RouterOutlet, AboutDialog, ActivosFijos],
   templateUrl: './layout.html',
   styleUrl: './layout.scss',
 })
@@ -24,6 +25,7 @@ export class Layout {
   protected readonly session = this.auth.session;
   protected readonly sidebarOpen = signal(false);
   protected readonly aboutOpen = signal(false);
+  protected readonly activosFijosOpen = signal(false);
   protected readonly active = signal<string | null>(null);
 
   private static readonly THEMES = [
@@ -45,7 +47,7 @@ export class Layout {
   }')`;
 
   protected readonly menu: MenuItem[] = [
-    { label: 'Activos Fijos', mnemonic: 0 },
+    { label: 'Activos Fijos', mnemonic: 0, action: 'activos-fijos' },
     { label: 'Grupos y Auxiliares', mnemonic: 0 },
     { label: 'Oficinas y Responsables', mnemonic: 0 },
     { label: 'Generar Reportes', mnemonic: 8 },
@@ -65,11 +67,23 @@ export class Layout {
       this.logout();
       return;
     }
+
     this.active.set(item.label);
     this.sidebarOpen.set(false);
+
+    if (item.action === 'activos-fijos') {
+      this.activosFijosOpen.set(true); // Abre la modal
+      return;
+    }
+
     if (item.route) {
       this.router.navigateByUrl(item.route);
     }
+  }
+
+  protected closeActivosFijos(): void {
+    this.activosFijosOpen.set(false);
+    this.active.set(null); // Opcional: quita el resaltado del botón al cerrar
   }
 
   protected logout(): void {

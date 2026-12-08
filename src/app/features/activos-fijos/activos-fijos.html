@@ -1,0 +1,551 @@
+<div class="modal-backdrop">
+  <div
+    class="vsiaf-window"
+    [style.transform]="'translate3d(' + modalOffset().x + 'px, ' + modalOffset().y + 'px, 0)'"
+    (click)="$event.stopPropagation()"
+  >
+    <!-- Barra de título superior estilo Windows clásico -->
+    <div class="window-titlebar" [class.dragging]="isDragging()" (mousedown)="onStartDrag($event)">
+      <span>ADMINISTRACION DE ACTIVOS FIJOS</span>
+
+    </div>
+
+    <div class="window-body">
+      <!-- COLUMNA IZQUIERDA: Cabecera + Formulario dividido en paneles -->
+      <div class="main-panel">
+        <!-- Encabezado azul con UNIDAD y título ACTIVOS FIJOS -->
+        <div class="vsiaf-banner">
+          <div class="unidad-row">
+            <span class="unidad-label">UNIDAD:</span>
+            @if (session(); as s) {
+              <span class="unidad-code">{{ s.unidad?.codigo ?? '4' }}</span>
+              <span class="unidad-name">{{ s.unidad?.nombre ?? 'yfr76' }}</span>
+            } @else {
+              <span class="unidad-code">4</span>
+              <span class="unidad-name">yfr76</span>
+            }
+          </div>
+          <h2 class="banner-title">ACTIVOS FIJOS</h2>
+        </div>
+
+        <form [formGroup]="form" (ngSubmit)="onGuardar()" class="vsiaf-form">
+          <!-- PANEL 1: Códigos, Fecha de Incorporación e Índice UFV -->
+          <fieldset class="vsiaf-fieldset panel-top">
+            <div class="row-top">
+              <div class="col-codigos">
+                <div class="field-group">
+                  <label for="codigo">CODIGO:</label>
+                  <input
+                    id="codigo"
+                    type="text"
+                    formControlName="codigo"
+                    class="vsiaf-input w-cod"
+                  />
+                </div>
+                <div class="field-group">
+                  <label for="codigoAdi">CODIGO ADI:</label>
+                  <input
+                    id="codigoAdi"
+                    type="text"
+                    formControlName="codigoAdi"
+                    class="vsiaf-input w-cod"
+                  />
+                </div>
+              </div>
+
+              <div class="col-incorporacion">
+                <div class="field-group">
+                  <label>INCORPORACION:</label>
+                  <div class="date-split">
+                    <input
+                      type="text"
+                      maxlength="2"
+                      formControlName="incDia"
+                      class="vsiaf-input w-dd text-center"
+                      aria-label="Día incorporación"
+                    />
+                    <input
+                      type="text"
+                      maxlength="2"
+                      formControlName="incMes"
+                      class="vsiaf-input w-mm text-center"
+                      aria-label="Mes incorporación"
+                    />
+                    <input
+                      type="text"
+                      maxlength="4"
+                      formControlName="incAnio"
+                      class="vsiaf-input w-yyyy text-center"
+                      aria-label="Año incorporación"
+                    />
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label for="indiceUfv">INDICE UFV:</label>
+                  <input
+                    id="indiceUfv"
+                    type="number"
+                    step="0.00001"
+                    formControlName="indiceUfv"
+                    class="vsiaf-input w-ufv text-right"
+                  />
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- PANEL 2: Datos descriptivos, Catálogos, Estado y Montos Iniciales -->
+          <fieldset class="vsiaf-fieldset panel-middle">
+            <!-- Fila Descripción -->
+            <div class="field-group full-row">
+              <label for="descripcion">DESCRIPCION:</label>
+              <input
+                id="descripcion"
+                type="text"
+                formControlName="descripcion"
+                class="vsiaf-input flex-1"
+              />
+            </div>
+
+            <!-- Bloque izquierdo (Selects + Observaciones) y derecho (Checks + Estado + ID Bien) -->
+            <div class="middle-grid">
+              <div class="middle-left">
+                <div class="field-group">
+                  <label for="grupoCodigo">GRUPO:</label>
+                  <select
+                    id="grupoCodigo"
+                    formControlName="grupoCodigo"
+                    class="vsiaf-select flex-1"
+                  >
+                    <option value=""></option>
+                    @for (g of grupos(); track g.codigo) {
+                      <option [value]="g.codigo">{{ g.codigo }} - {{ g.nombre }}</option>
+                    }
+                  </select>
+                </div>
+
+                <div class="field-group">
+                  <label for="auxiliarCodigo">AUXILIAR:</label>
+                  <select
+                    id="auxiliarCodigo"
+                    formControlName="auxiliarCodigo"
+                    class="vsiaf-select flex-1"
+                  >
+                    <option value=""></option>
+                    @for (a of auxiliaresFiltrados(); track a.codigo) {
+                      <option [value]="a.codigo">{{ a.codigo }} - {{ a.nombre }}</option>
+                    }
+                  </select>
+                </div>
+
+                <div class="field-group">
+                  <label for="oficinaCodigo">OFICINA:</label>
+                  <select
+                    id="oficinaCodigo"
+                    formControlName="oficinaCodigo"
+                    class="vsiaf-select flex-1"
+                  >
+                    <option value=""></option>
+                    @for (o of oficinas(); track o.codigo) {
+                      <option [value]="o.codigo">{{ o.codigo }} - {{ o.nombre }}</option>
+                    }
+                  </select>
+                </div>
+
+                <div class="field-group">
+                  <label for="responsableId">RESPONSABLE:</label>
+                  <select
+                    id="responsableId"
+                    formControlName="responsableId"
+                    class="vsiaf-select flex-1"
+                  >
+                    <option value=""></option>
+                    @for (r of responsablesFiltrados(); track r.id) {
+                      <option [value]="r.id">{{ r.nombre }}</option>
+                    }
+                  </select>
+                </div>
+              </div>
+
+              <div class="middle-right-top">
+                <div class="checks-row">
+                  <label class="vsiaf-check">
+                    <input type="checkbox" formControlName="depreciar" />
+                    <span>DEPRECIAR</span>
+                  </label>
+                  <label class="vsiaf-check">
+                    <input type="checkbox" formControlName="actualizar" />
+                    <span>ACTUALIZAR</span>
+                  </label>
+                </div>
+
+                <div class="status-badge" [class.aprobado]="estadoRegistro() === 'APROBADO'">
+                  {{ estadoRegistro() }}
+                </div>
+              </div>
+            </div>
+
+            <!-- Fila Cargo (ancho completo como en la captura) -->
+            <div class="field-group full-row">
+              <label for="cargo">CARGO:</label>
+              <input
+                id="cargo"
+                type="text"
+                formControlName="cargo"
+                class="vsiaf-input flex-1 readonly-box"
+              />
+            </div>
+
+            <!-- Bloque inferior del panel medio: Estado/Observaciones a la izquierda, ID Bien/Financiador/Convenio a la derecha -->
+            <div class="middle-bottom-grid">
+              <div class="bottom-left-col">
+                <div class="field-group">
+                  <label for="estadoActivo">ESTADO ACTIVO:</label>
+                  <select
+                    id="estadoActivo"
+                    formControlName="estadoActivo"
+                    class="vsiaf-select flex-1"
+                  >
+                    @for (est of estadosActivo(); track est) {
+                      <option [value]="est">{{ est }}</option>
+                    }
+                  </select>
+                </div>
+
+                <div class="field-group align-top">
+                  <label for="observaciones">OBSERVACIONES:</label>
+                  <textarea
+                    id="observaciones"
+                    rows="3"
+                    formControlName="observaciones"
+                    class="vsiaf-textarea flex-1"
+                  ></textarea>
+                </div>
+              </div>
+
+              <div class="bottom-right-col">
+                <div class="field-group">
+                  <label for="idBien">ID BIEN:</label>
+                  <input
+                    id="idBien"
+                    type="text"
+                    formControlName="idBien"
+                    class="vsiaf-input w-right"
+                  />
+                </div>
+
+                <div class="field-group">
+                  <label for="orgFinanciador">ORG.FINANCIADOR:</label>
+                  <select
+                    id="orgFinanciador"
+                    formControlName="orgFinanciador"
+                    class="vsiaf-select w-right"
+                  >
+                    <option value=""></option>
+                    @for (org of organismosFinanciadores(); track org) {
+                      <option [value]="org">{{ org }}</option>
+                    }
+                  </select>
+                </div>
+
+                <div class="field-group">
+                  <label for="nroConvenio">NRO CONVENIO:</label>
+                  <input
+                    id="nroConvenio"
+                    type="text"
+                    formControlName="nroConvenio"
+                    class="vsiaf-input w-right"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- Fila de montos iniciales y Factor / Valor Actual -->
+            <div class="amounts-row">
+              <div class="stacked-field">
+                <label for="costoInicial">COSTO INICIAL</label>
+                <input
+                  id="costoInicial"
+                  type="number"
+                  step="0.01"
+                  formControlName="costoInicial"
+                  class="vsiaf-input w-amount text-right"
+                />
+              </div>
+
+              <div class="stacked-field">
+                <label for="depAcuInicial">DEP ACU INICIAL</label>
+                <input
+                  id="depAcuInicial"
+                  type="number"
+                  step="0.01"
+                  formControlName="depAcuInicial"
+                  class="vsiaf-input w-amount text-right"
+                />
+              </div>
+
+              <div class="stacked-field">
+                <label>FACTOR ACTUAL</label>
+                <input
+                  type="text"
+                  [value]="factorActual().toFixed(6)"
+                  class="vsiaf-input w-amount text-center readonly-box"
+                />
+              </div>
+
+              <div class="field-group valor-actual-box">
+                <label>VALOR ACTUAL:</label>
+                <input
+                  type="text"
+                  [value]="valorActual() > 0 ? valorActual().toFixed(2) : ''"
+                  class="vsiaf-input w-right text-right readonly-box"
+                />
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- PANEL 3: Vida útil, Depreciaciones y Valor Neto -->
+          <fieldset class="vsiaf-fieldset panel-calc">
+            <div class="calc-grid">
+              <div class="calc-left">
+                <div class="stacked-field">
+                  <label>VIDA</label>
+                  <div class="inline-unit">
+                    <input
+                      type="text"
+                      [value]="vidaAnios().toFixed(2)"
+                      class="vsiaf-input w-mini text-center readonly-box"
+                    />
+                    <span>Años</span>
+                    <input
+                      type="text"
+                      [value]="vidaDias()"
+                      class="vsiaf-input w-mini text-center readonly-box"
+                    />
+                    <span>dias</span>
+                  </div>
+                </div>
+
+                <div class="stacked-field">
+                  <label>% DEPRECIA.</label>
+                  <input
+                    type="text"
+                    [value]="porcDeprecia().toFixed(2)"
+                    class="vsiaf-input w-mini text-center readonly-box"
+                  />
+                </div>
+
+                <div class="stacked-field">
+                  <label>DEP.GESTION</label>
+                  <input
+                    type="text"
+                    [value]="depGestion().toFixed(2)"
+                    class="vsiaf-input w-amount text-center readonly-box"
+                  />
+                </div>
+              </div>
+
+              <div class="calc-right">
+                <div class="field-group">
+                  <label>DEP.ACUMULADA:</label>
+                  <input
+                    type="text"
+                    [value]="depAcumulada() > 0 ? depAcumulada().toFixed(2) : ''"
+                    class="vsiaf-input w-right text-right readonly-box"
+                  />
+                </div>
+
+                <div class="field-group">
+                  <label>VALOR NETO:</label>
+                  <input
+                    type="text"
+                    [value]="valorNeto() > 0 ? valorNeto().toFixed(2) : ''"
+                    class="vsiaf-input w-right text-right readonly-box"
+                  />
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- PANEL 4: Fecha de Cálculo ("CALCULADOS A:") y Botón Hoy -->
+          <fieldset class="vsiaf-fieldset panel-date">
+            <div class="calc-date-row">
+              <span class="blue-bold">CALCULADOS A:</span>
+
+              <div class="date-part">
+                <label for="calcDia">DIA</label>
+                <input
+                  id="calcDia"
+                  type="text"
+                  maxlength="2"
+                  [value]="calcDia()"
+                  (input)="onCalcFechaChange('dia', $any($event.target).value)"
+                  class="vsiaf-input w-dd text-center"
+                />
+              </div>
+
+              <div class="date-part">
+                <label for="calcMes">MES</label>
+                <input
+                  id="calcMes"
+                  type="text"
+                  maxlength="2"
+                  [value]="calcMes()"
+                  (input)="onCalcFechaChange('mes', $any($event.target).value)"
+                  class="vsiaf-input w-dd text-center"
+                />
+                <input
+                  type="text"
+                  [value]="calcMesNombre()"
+                  class="vsiaf-input w-mes-nombre readonly-gray"
+                />
+              </div>
+
+              <div class="date-part">
+                <label for="calcAnio">AÑO</label>
+                <input
+                  id="calcAnio"
+                  type="text"
+                  maxlength="4"
+                  [value]="calcAnio()"
+                  (input)="onCalcFechaChange('anio', $any($event.target).value)"
+                  class="vsiaf-input w-yyyy text-center"
+                />
+              </div>
+
+              <div class="date-part">
+                <label for="ufvHoy">UFV:</label>
+                <input
+                  id="ufvHoy"
+                  type="number"
+                  step="0.00001"
+                  [value]="ufvActual()"
+                  (input)="ufvActual.set(+$any($event.target).value); recalcularValores()"
+                  class="vsiaf-input w-ufv text-right"
+                />
+              </div>
+
+              <button type="button" class="btn-hoy" (click)="setHoy()">Hoy</button>
+            </div>
+          </fieldset>
+
+          <!-- BARRA INFERIOR: Navegación + Botón Aprobar / Grabar -->
+          <div class="bottom-bar">
+            <div class="nav-buttons">
+              <button type="button" class="btn-nav" [disabled]="!canPrev()" (click)="irPrimero()">
+                Primero
+              </button>
+              <button type="button" class="btn-nav" [disabled]="!canPrev()" (click)="irAnterior()">
+                Anterior
+              </button>
+              <button type="button" class="btn-nav" [disabled]="!canNext()" (click)="irSiguiente()">
+                Siguiente
+              </button>
+              <button type="button" class="btn-nav" [disabled]="!canNext()" (click)="irUltimo()">
+                Ultimo
+              </button>
+            </div>
+
+            <div class="approve-box">
+              @if (modo() === 'nuevo' || modo() === 'modificar') {
+                <button type="submit" class="btn-aprobar btn-grabar">Grabar</button>
+              } @else {
+                <button
+                  type="button"
+                  class="btn-aprobar"
+                  [disabled]="!hasRecords() || estadoRegistro() === 'APROBADO'"
+                  (click)="onAprobar()"
+                >
+                  Aprobar
+                </button>
+              }
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- COLUMNA DERECHA: Barra de botones de acción estilo vSIAF -->
+      <aside class="side-toolbar">
+        <div class="toolbar-top">
+          <button
+            type="button"
+            class="tool-btn"
+            [disabled]="modo() !== 'lectura'"
+            (click)="onNuevo()"
+          >
+            <span class="tool-icon icon-new">📄</span>
+            <span>Nuevo</span>
+          </button>
+
+          <button
+            type="button"
+            class="tool-btn"
+            [disabled]="modo() !== 'lectura' || !hasRecords() || estadoRegistro() === 'APROBADO'"
+            (click)="onModificar()"
+          >
+            <span class="tool-icon icon-edit">📝</span>
+            <span>Modificar</span>
+          </button>
+
+          <button
+            type="button"
+            class="tool-btn"
+            [disabled]="modo() !== 'lectura' || !hasRecords()"
+            (click)="onDuplicar()"
+          >
+            <span class="tool-icon icon-dup">📑</span>
+            <span>Duplicar</span>
+          </button>
+
+          <button
+            type="button"
+            class="tool-btn"
+            [disabled]="modo() !== 'lectura' || !hasRecords() || estadoRegistro() !== 'APROBADO'"
+            (click)="onTransferir()"
+          >
+            <span class="tool-icon icon-trans">⇄</span>
+            <span>Transferer</span>
+          </button>
+
+          <button
+            type="button"
+            class="tool-btn"
+            [disabled]="modo() === 'nuevo' || modo() === 'modificar'"
+            (click)="onBuscar()"
+          >
+            <span class="tool-icon icon-search">🔍</span>
+            <span>Buscar</span>
+          </button>
+
+          <button
+            type="button"
+            class="tool-btn"
+            [disabled]="modo() !== 'lectura' || !hasRecords() || estadoRegistro() === 'APROBADO'"
+            (click)="onEliminar()"
+          >
+            <span class="tool-icon icon-del">🗑️</span>
+            <span>Eliminar</span>
+          </button>
+
+          <button
+            type="button"
+            class="tool-btn"
+            [disabled]="modo() === 'lectura'"
+            (click)="onCancel()"
+          >
+            <span class="tool-icon icon-cancel">✖️</span>
+            <span>Cancel</span>
+          </button>
+        </div>
+
+        <div class="toolbar-bottom">
+          <button type="button" class="tool-btn tool-exit" (click)="onSalir()">
+            <span class="tool-icon icon-exit">🚪</span>
+            <span>Salir</span>
+          </button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>

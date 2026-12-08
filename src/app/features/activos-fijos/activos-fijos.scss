@@ -1,0 +1,651 @@
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(10, 20, 35, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 11px;
+  color: #16365c;
+  user-select: none;
+}
+
+.vsiaf-window {
+  width: 100%;
+  max-width: 960px;
+  max-height: 96vh;
+  background: #dbe6f2;
+  border: 2px solid #4a76a8;
+  border-radius: 5px 5px 2px 2px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Barra superior estilo ventana clásica */
+.window-titlebar {
+  background: linear-gradient(180deg, #dce8f6 0%, #9ebce0 45%, #7ba3d4 55%, #b6cde8 100%);
+  border-bottom: 1px solid #4a76a8;
+  padding: 4px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 600;
+  font-size: 12px;
+  color: #112233;
+
+
+  .titlebar-close {
+    width: 22px;
+    height: 18px;
+    background: linear-gradient(180deg, #f39c94 0%, #d9534f 50%, #c9302c 100%);
+    border: 1px solid #7a1c19;
+    border-radius: 2px;
+    color: #fff;
+    font-size: 11px;
+    line-height: 1;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+
+    &:hover {
+      filter: brightness(1.1);
+    }
+  }
+}
+
+.window-body {
+  display: flex;
+  flex: 1;
+  overflow-y: auto;
+  background: #e9eff6;
+}
+
+/* Panel izquierdo principal */
+.main-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 2px 4px 6px 4px;
+  min-width: 0;
+}
+
+/* Banner azul con UNIDAD y ACTIVOS FIJOS */
+.vsiaf-banner {
+  background: linear-gradient(180deg, #4f81bd 0%, #244d7e 55%, #16365c 100%);
+  border: 1px solid #16365c;
+  padding: 4px 10px 6px;
+  color: #ffffff;
+  margin-bottom: 4px;
+
+  .unidad-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-weight: 700;
+    font-size: 12px;
+
+    .unidad-label,
+    .unidad-code {
+      color: #ffffff;
+    }
+
+    .unidad-name {
+      color: #c5d9f1;
+      margin-left: 28px;
+    }
+  }
+
+  .banner-title {
+    margin: 2px 0 0;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #fff2cc;
+    text-shadow: 1px 1px 2px #0c1f36;
+  }
+}
+
+.vsiaf-form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Fieldsets con borde clásico biselado */
+.vsiaf-fieldset {
+  background: #f2f6fa;
+  border: 1px solid #95b3d7;
+  box-shadow: inset 1px 1px 0 #ffffff;
+  border-radius: 2px;
+  padding: 6px 10px;
+  margin: 0;
+}
+
+/* Etiquetas e inputs estilo vSIAF */
+label {
+  font-weight: 700;
+  font-size: 10.5px;
+  color: #1f497d;
+  white-space: nowrap;
+}
+
+.vsiaf-input,
+.vsiaf-select,
+.vsiaf-textarea {
+  background-color: #d5e6f7;
+  border: 1px solid #7f9db9;
+  box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.12);
+  color: #0f243e;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 5px;
+  height: 21px;
+  box-sizing: border-box;
+  outline: none;
+
+  &:focus:not([readonly]):not(:disabled) {
+    background-color: #fffde0;
+    border-color: #244d7e;
+  }
+
+  &:disabled {
+    background-color: #d5e6f7;
+    color: #1f497d;
+    opacity: 1;
+  }
+}
+
+.vsiaf-textarea {
+  height: auto;
+  min-height: 54px;
+  resize: none;
+}
+
+.readonly-box {
+  background-color: #d5e6f7;
+  color: #1f497d;
+  font-weight: 700;
+}
+
+.readonly-gray {
+  background-color: #b8c2cc;
+  color: #112233;
+  font-weight: 700;
+}
+
+/* Utilidades de alineación y ancho */
+.flex-1 {
+  flex: 1;
+  min-width: 0;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.w-cod {
+  width: 155px;
+}
+
+.w-dd,
+.w-mm {
+  width: 28px;
+}
+
+.w-yyyy {
+  width: 44px;
+}
+
+.w-ufv {
+  width: 72px;
+}
+
+.w-right {
+  width: 145px;
+}
+
+.w-amount {
+  width: 105px;
+}
+
+.w-mini {
+  width: 46px;
+}
+
+.w-mes-nombre {
+  width: 90px;
+}
+
+.field-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.full-row {
+  width: 100%;
+  margin-bottom: 4px;
+
+  label {
+    width: 96px;
+  }
+}
+
+.stacked-field {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+/* PANEL 1: Códigos e Incorporación */
+.panel-top {
+  .row-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .col-codigos {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    label {
+      width: 96px;
+    }
+  }
+
+  .col-incorporacion {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-top: 1px;
+
+    .date-split {
+      display: flex;
+      gap: 3px;
+    }
+  }
+}
+
+/* PANEL 2: Medio */
+.panel-middle {
+  .middle-grid {
+    display: grid;
+    grid-template-columns: 1fr 270px;
+    gap: 14px;
+    margin-bottom: 4px;
+  }
+
+  .middle-left {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    label {
+      width: 96px;
+    }
+  }
+
+  .middle-right-top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 2px;
+    gap: 14px;
+
+    .checks-row {
+      display: flex;
+      gap: 24px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .vsiaf-check {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+
+      input[type='checkbox'] {
+        width: 13px;
+        height: 13px;
+        accent-color: #244d7e;
+        margin: 0;
+      }
+    }
+
+    .status-badge {
+      font-size: 15px;
+      font-weight: 800;
+      color: #e60000;
+      letter-spacing: 0.6px;
+
+      &.aprobado {
+        color: #0b6e24;
+      }
+    }
+  }
+
+  .middle-bottom-grid {
+    display: grid;
+    grid-template-columns: 1fr 270px;
+    gap: 14px;
+    margin-bottom: 6px;
+  }
+
+  .bottom-left-col {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    label {
+      width: 96px;
+    }
+
+    .align-top {
+      align-items: flex-start;
+
+      label {
+        padding-top: 3px;
+      }
+    }
+  }
+
+  .bottom-right-col {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    .field-group {
+      justify-content: space-between;
+    }
+  }
+
+  .amounts-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-left: 16px;
+
+    .valor-actual-box {
+      margin-left: auto;
+      padding-bottom: 1px;
+    }
+  }
+}
+
+/* PANEL 3: Vida útil y Depreciación */
+.panel-calc {
+  .calc-grid {
+    display: grid;
+    grid-template-columns: 1fr 270px;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .calc-left {
+    display: flex;
+    align-items: flex-end;
+    gap: 24px;
+    padding-left: 12px;
+
+    .inline-unit {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+
+      span {
+        font-weight: 700;
+        color: #1f497d;
+      }
+    }
+  }
+
+  .calc-right {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    .field-group {
+      justify-content: space-between;
+    }
+  }
+}
+
+/* PANEL 4: Fecha de cálculo y botón Hoy */
+.panel-date {
+  padding: 5px 10px;
+
+  .calc-date-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+
+    .blue-bold {
+      font-weight: 800;
+      color: #1f497d;
+      margin-right: 4px;
+    }
+
+    .date-part {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-hoy {
+      margin-left: auto;
+      min-width: 145px;
+      height: 23px;
+      background: linear-gradient(180deg, #ffffff 0%, #e1e8f0 55%, #cfd9e6 100%);
+      border: 1px solid #7f9db9;
+      border-radius: 3px;
+      font-weight: 700;
+      font-size: 11px;
+      color: #16365c;
+      cursor: pointer;
+
+      &:hover {
+        background: linear-gradient(180deg, #fffdf0 0%, #f5e6b3 100%);
+        border-color: #b78a28;
+      }
+    }
+  }
+}
+
+/* BARRA INFERIOR: Navegación y Aprobar/Grabar */
+.bottom-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 0 0 110px;
+  gap: 12px;
+
+  .nav-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    justify-content: center;
+  }
+
+  .btn-nav {
+    min-width: 72px;
+    height: 22px;
+    background: linear-gradient(180deg, #3b6998 0%, #1d3c63 50%, #122844 100%);
+    border: 1px solid #0e1e33;
+    border-radius: 2px;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 11px;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      filter: brightness(1.15);
+    }
+
+    &:disabled {
+      background: linear-gradient(180deg, #b8c2cc 0%, #9aa6b2 100%);
+      border-color: #8894a0;
+      color: #eef2f6;
+      text-shadow: 1px 1px 0 #7a8692;
+      cursor: not-allowed;
+    }
+  }
+
+  .approve-box {
+    background: #eef3f9;
+    border: 1px solid #95b3d7;
+    padding: 4px 12px;
+  }
+
+  .btn-aprobar {
+    min-width: 110px;
+    height: 26px;
+    background: linear-gradient(180deg, #ffffff 0%, #e4ebf3 50%, #cfd9e6 100%);
+    border: 1px solid #8a9fb5;
+    border-radius: 3px;
+    font-weight: 700;
+    font-size: 11.5px;
+    color: #334e68;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background: linear-gradient(180deg, #e8f5e9 0%, #c8e6c9 100%);
+      border-color: #2e7d32;
+      color: #1b5e20;
+    }
+
+    &:disabled {
+      color: #8c9ba5;
+      cursor: not-allowed;
+    }
+
+    &.btn-grabar {
+      background: linear-gradient(180deg, #e3f2fd 0%, #bbdefb 100%);
+      border-color: #1565c0;
+      color: #0d47a1;
+    }
+  }
+}
+
+/* COLUMNA DERECHA: Barra de botones verticales */
+.side-toolbar {
+  width: 68px;
+  background: #244d7e;
+  border-left: 1px solid #16365c;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+
+  .toolbar-top {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .tool-btn {
+    width: 100%;
+    height: 44px;
+    background: linear-gradient(180deg, #ffffff 0%, #edf2f8 60%, #d8e2ee 100%);
+    border: 1px solid #16365c;
+    border-radius: 4px;
+    box-shadow:
+      inset 0 1px 0 #ffffff,
+      0 1px 2px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 2px;
+    cursor: pointer;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #112233;
+
+    .tool-icon {
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    &:hover:not(:disabled) {
+      background: linear-gradient(180deg, #fffdf2 0%, #f9e8b2 100%);
+      border-color: #b78a28;
+    }
+
+    &:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    &:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      filter: grayscale(0.8);
+    }
+  }
+
+  .tool-exit {
+    height: 54px;
+    margin-top: auto;
+  }
+}
+
+/* Adaptación para pantallas pequeñas */
+@media (max-width: 820px) {
+  .window-body {
+    flex-direction: column;
+  }
+
+  .panel-middle .middle-grid,
+  .panel-middle .middle-bottom-grid,
+  .panel-calc .calc-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bottom-bar {
+    padding-left: 0;
+    flex-wrap: wrap;
+  }
+
+  .side-toolbar {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    border-left: none;
+    border-top: 1px solid #16365c;
+
+    .toolbar-top {
+      flex-direction: row;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+
+    .tool-btn {
+      width: auto;
+      min-width: 62px;
+      flex: 1;
+    }
+  }
+}

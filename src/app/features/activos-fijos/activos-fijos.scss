@@ -36,11 +36,6 @@
   font-weight: 600;
   font-size: 12px;
   color: #112233;
-  cursor: grab;
-
-  &.dragging {
-    cursor: grabbing;
-  }
 
   .titlebar-close {
     width: 22px;
